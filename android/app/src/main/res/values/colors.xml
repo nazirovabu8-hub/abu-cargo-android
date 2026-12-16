@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Blue behind the white push icon: shows through the logo shape. -->
+    <color name="abu_push">#1F6E9E</color>
+</resources>

@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// Abu Cargo access rules.
+//  - client:    sees and adds only own tracks/packages
+//  - assistant: warehouse work (scan, weigh, pickup), no settings
+//  - admin:     everything (role is set by hand in the Firebase console for the first admin)
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function myDoc() { return /databases/$(db)/documents/users/$(request.auth.uid); }
+    function role() { return signedIn() && exists(myDoc()) ? get(myDoc()).data.role : 'none'; }
+    function isStaff() { return role() in ['assistant', 'admin']; }
+    function isAdmin() { return role() == 'admin'; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function ownerOf(d) { return d.get('owner', null); }
+
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isStaff());
+      allow list: if isStaff();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'client'
+        && request.resource.data.keys().hasOnly(['code', 'name', 'phone', 'email', 'lang', 'role', 'fcmTokens', 'createdAt'])
+        // the client code (e.g. ABU4433) must be reserved for this user in the same transaction
+        && request.resource.data.code is string
+        && getAfter(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.uid == request.auth.uid;
+      allow update: if (signedIn() && request.auth.uid == uid
+                        && !changed().hasAny(['role', 'code', 'createdAt', 'email']))
+                    || (isAdmin() && changed().hasOnly(['role']));
+      // A client may delete their own account (Google Play requirement).
+      allow delete: if signedIn() && request.auth.uid == uid && resource.data.role == 'client';
+    }
+
+    // Pickup list numbering (70, 71 …) — staff only.
+    match /counters/{id} {
+      allow read, write: if isStaff();
+    }
+
+    // One document per client code: makes codes unique. Creating an existing
+    // code is refused (that would be an update), so nobody can take someone else's.
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && code.matches('^[A-Z]{1,10}[0-9]{4}(-[0-9]{1,2})?$');
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /tracks/{code} {
+      allow get: if isStaff()
+        || (signedIn() && (resource == null || ownerOf(resource.data) == null
+                           || ownerOf(resource.data) == request.auth.uid));
+      allow list: if isStaff() || (signedIn() && resource.data.owner == request.auth.uid);
+
+      // client registers a new track code
+      allow create: if isStaff() || (signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.ownerCode == get(myDoc()).data.code
+        && request.resource.data.status == 'registered'
+        && request.resource.data.keys().hasOnly(['owner', 'ownerCode', 'ownerName', 'status', 'pieces', 'createdAt', 'updatedAt']));
+
+      // client claims a track that has no owner yet
+      allow update: if isStaff() || (signedIn()
+        && ownerOf(resource.data) == null
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.ownerCode == get(myDoc()).data.code
+        && changed().hasOnly(['owner', 'ownerCode', 'ownerName', 'updatedAt']));
+
+      allow delete: if isStaff() || (signedIn()
+        && ownerOf(resource.data) == request.auth.uid
+        && resource.data.status == 'registered');
+    }
+
+    match /packages/{id} {
+      allow get, list: if isStaff() || (signedIn() && resource.data.owner == request.auth.uid);
+      allow write: if isStaff();
+    }
+
+    match /batches/{id} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    // Advertisement banners on the client's main screen.
+    match /ads/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

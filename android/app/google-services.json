@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "66372527238",
+    "project_id": "abu-cargo",
+    "storage_bucket": "abu-cargo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:66372527238:android:1ba39302c31430165d5d07",
+        "android_client_info": {
+          "package_name": "kz.abucargo.abu_cargo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "66372527238-g2ga4n6jtonm5pbs602cl4hcrvdjnqtk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7rflAQDqZux3ldnbsLFfCFBPfksDt1JU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "66372527238-g2ga4n6jtonm5pbs602cl4hcrvdjnqtk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
