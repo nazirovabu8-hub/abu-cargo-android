@@ -21,8 +21,7 @@ void main() {
 
   testWidgets('registration asks to repeat the password and checks the form', (tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 900));
-    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
-    await tester.tap(find.byKey(const Key('open_register')));
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: EmailLoginDialog(register: true))));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('login_password2')), findsOneWidget);
     await tester.enterText(find.byKey(const Key('login_email')), 'a@b.kz');

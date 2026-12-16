@@ -94,14 +94,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   Expanded(
                     child: OutlinedButton(
                       key: const Key('open_register'),
-                      onPressed: _busy
-                          ? null
-                          : () => showDialog<void>(
-                              context: context, builder: (_) => const EmailLoginDialog(register: true)),
+                      // Sign-up is with a Gmail account; the profile form then asks name and phone.
+                      onPressed: _busy ? null : _google,
                       child: Text(tr('register'), textAlign: TextAlign.center),
                     ),
                   ),
                 ]),
+                const SizedBox(height: 12),
+                Text(tr('register_gmail_hint'),
+                    textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 13)),
               ]),
             ),
           ),
