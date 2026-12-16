@@ -52,7 +52,7 @@ function profileWrites(uid, email, code, role = 'client') {
     {
       update: {
         name: `projects/abu-cargo/databases/(default)/documents/users/${uid}`,
-        fields: fields({ code, name: 'Тест Тестов', phone: '+7 701 555 1234', email, lang: 'ru', role, fcmTokens: [] }),
+        fields: fields({ code, name: 'Тест Тестов', phone: '+998 90 555 1234', country: 'Узбекистан', city: 'Ташкент', email, lang: 'ru', role, fcmTokens: [] }),
       },
       updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
     },

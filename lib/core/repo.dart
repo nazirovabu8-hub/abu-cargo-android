@@ -66,7 +66,8 @@ class Repo {
   /// the last 4 phone digits (ABU4433). A `codes/{code}` document reserves it
   /// in the same transaction, so two clients can never get the same code;
   /// on a clash the next free one is taken (ABU4433-2, ABU4433-3 …).
-  Future<String?> createProfile({required String name, required String phone, required String lang}) async {
+  Future<String?> createProfile(
+      {required String name, required String phone, String country = '', String city = '', required String lang}) async {
     final u = auth.currentUser!;
     final base = baseClientCode(name, phone);
     return db.runTransaction<String?>((tx) async {
@@ -86,6 +87,8 @@ class Repo {
         'code': code,
         'name': name.trim(),
         'phone': phone.trim(),
+        'country': country.trim(),
+        'city': city.trim(),
         'email': u.email ?? '',
         'lang': lang,
         'role': 'client',

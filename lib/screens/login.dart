@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/i18n.dart';
 import '../core/theme.dart';
+import 'register.dart';
 import 'widgets.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -82,12 +83,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 4),
                 OutlinedButton(
                   key: const Key('open_register'),
-                  // Sign-up is with a Gmail account; the profile form then asks name and phone.
-                  onPressed: _busy ? null : _google,
+                  // 1) country, 2) city, 3) Gmail; then the profile form asks name and phone.
+                  onPressed: _busy
+                      ? null
+                      : () => Navigator.push(context,
+                          MaterialPageRoute<void>(builder: (_) => RegisterScreen(signInWithGmail: _google))),
                   child: Text(tr('register'), textAlign: TextAlign.center),
                 ),
                 const SizedBox(height: 12),
-                Text(tr('register_gmail_hint'),
+                Text(tr('reg_hint'),
                     textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 13)),
               ]),
             ),

@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
     expect(find.text(tr('login_google')), findsOneWidget);
     expect(find.text(tr('register')), findsOneWidget);
-    expect(find.text(tr('register_gmail_hint')), findsOneWidget);
+    expect(find.text(tr('reg_hint')), findsOneWidget);
     expect(find.text(tr('login_email')), findsNothing);
     expect(tester.takeException(), isNull);
   });

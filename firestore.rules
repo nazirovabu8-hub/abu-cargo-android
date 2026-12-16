@@ -20,7 +20,7 @@ service cloud.firestore {
       allow list: if isStaff();
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.role == 'client'
-        && request.resource.data.keys().hasOnly(['code', 'name', 'phone', 'email', 'lang', 'role', 'fcmTokens', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['code', 'name', 'phone', 'country', 'city', 'email', 'lang', 'role', 'fcmTokens', 'createdAt'])
         // the client code (e.g. ABU4433) must be reserved for this user in the same transaction
         && request.resource.data.code is string
         && getAfter(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.uid == request.auth.uid;
