@@ -80,26 +80,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 12),
                 const SizedBox(height: 4),
-                Row(children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      key: const Key('open_email_login'),
-                      onPressed: _busy
-                          ? null
-                          : () => showDialog<void>(context: context, builder: (_) => const EmailLoginDialog()),
-                      child: Text(tr('login_email'), textAlign: TextAlign.center),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton(
-                      key: const Key('open_register'),
-                      // Sign-up is with a Gmail account; the profile form then asks name and phone.
-                      onPressed: _busy ? null : _google,
-                      child: Text(tr('register'), textAlign: TextAlign.center),
-                    ),
-                  ),
-                ]),
+                OutlinedButton(
+                  key: const Key('open_register'),
+                  // Sign-up is with a Gmail account; the profile form then asks name and phone.
+                  onPressed: _busy ? null : _google,
+                  child: Text(tr('register'), textAlign: TextAlign.center),
+                ),
                 const SizedBox(height: 12),
                 Text(tr('register_gmail_hint'),
                     textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 13)),

@@ -5,17 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('login screen opens the email sign-in dialog', (tester) async {
+  testWidgets('login screen offers Gmail only: sign in and Gmail registration', (tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 900));
     await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
-    await tester.tap(find.text(tr('login_email')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('login_email')), findsOneWidget);
-    expect(find.byKey(const Key('login_password')), findsOneWidget);
-    // Empty fields: nothing is sent, the dialog stays open.
-    await tester.tap(find.widgetWithText(FilledButton, tr('login_btn')));
-    await tester.pumpAndSettle();
-    expect(find.byType(EmailLoginDialog), findsOneWidget);
+    expect(find.text(tr('login_google')), findsOneWidget);
+    expect(find.text(tr('register')), findsOneWidget);
+    expect(find.text(tr('register_gmail_hint')), findsOneWidget);
+    expect(find.text(tr('login_email')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
