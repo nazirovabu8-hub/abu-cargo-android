@@ -14,6 +14,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "66372527238-fjvut2hbjc1cqsgt00c63mk392jj4sad.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kz.abucargo.abu_cargo",
+            "certificate_hash": "f1fedc0f49adb9dfeda29f9b2751b462e3adc69e"
+          }
+        },
+        {
+          "client_id": "66372527238-lgtbdvevlcqvh7nmoqnrtu84u2dft0ou.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kz.abucargo.abu_cargo",
+            "certificate_hash": "569ca0d8ed9812822478937bffb8f563ab67c96e"
+          }
+        },
+        {
           "client_id": "66372527238-g2ga4n6jtonm5pbs602cl4hcrvdjnqtk.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -29,6 +45,13 @@
             {
               "client_id": "66372527238-g2ga4n6jtonm5pbs602cl4hcrvdjnqtk.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "66372527238-s8ebegj9afd2qvl5si3o49ud4sgi0slr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "kz.abucargo.app"
+              }
             }
           ]
         }

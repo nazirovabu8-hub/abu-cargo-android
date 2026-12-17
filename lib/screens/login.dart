@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/i18n.dart';
@@ -16,6 +17,20 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool _busy = false;
 
+  /// The web OAuth client of the abu-cargo project: Google issues the ID token for it.
+  static const _webClientId = '66372527238-g2ga4n6jtonm5pbs602cl4hcrvdjnqtk.apps.googleusercontent.com';
+  static Future<void>? _init;
+
+  Future<void> _googleSignIn() async {
+    final google = GoogleSignIn.instance;
+    await (_init ??= google.initialize(serverClientId: _webClientId));
+    await google.signOut(); // always show the account picker
+    final account = await google.authenticate();
+    final idToken = account.authentication.idToken;
+    if (idToken == null) throw StateError('Google returned no ID token');
+    await FirebaseAuth.instance.signInWithCredential(GoogleAuthProvider.credential(idToken: idToken));
+  }
+
   Future<void> _google() async {
     setState(() => _busy = true);
     try {
@@ -23,7 +38,13 @@ class _LoginScreenState extends State<LoginScreen> {
       if (kIsWeb) {
         await FirebaseAuth.instance.signInWithPopup(provider);
       } else {
-        await FirebaseAuth.instance.signInWithProvider(provider);
+        // Android: the phone's own Google account picker. Firebase's browser flow
+        // (signInWithProvider) fails on Play builds with invalid-cert-hash.
+        await _googleSignIn();
+      }
+    } on GoogleSignInException catch (e) {
+      if (e.code != GoogleSignInExceptionCode.canceled && mounted) {
+        showMsg(context, '${tr('error')}: ${e.description ?? e.code.name}');
       }
     } catch (e) {
       if (mounted) showMsg(context, '${tr('error')}: $e');
